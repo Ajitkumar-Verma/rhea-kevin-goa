@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A wedding invitation">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Rhea &amp; Kevin | Goa</title>
+<meta name="theme-color" content="#1b3f9c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gloock&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<header id="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <h1><span data-t="bride.first"></span> <i>&amp;</i> <span data-t="groom.first"></span></h1>
+  <p class="when"><span data-t="dateLine"></span><br>Panaji, <span data-t="city"></span></p>
+  <div class="sea" aria-hidden="true"><svg class="sail" viewBox="0 0 120 130"><path d="M58 8v92" stroke="#12296b" stroke-width="4"/><path d="M54 14C30 40 18 66 12 92h42Z" fill="#fff"/><path d="M64 20c22 24 34 46 40 72H64Z" fill="#ffd23f"/><path d="M4 100h112c-8 18-20 26-34 26H38C22 126 10 116 4 100Z" fill="#d8472b"/></svg><i></i><i></i><i></i></div>
+</header>
+<!-- opening: a wall of azulejo tiles that flips away from wherever it is touched -->
+<div id="wall"><div id="tiles"></div><div class="plate"><p>Rhea &amp; Kevin</p><button id="touch">Turn the tiles</button></div><button id="skip">Skip</button></div>
+
+<section id="invitation"><div class="wrap">
+  <h2 class="pop" data-t="message"></h2>
+  <div class="families"><p><b><span data-t="bride.first"></span> <span data-t="bride.last"></span></b>daughter of <span data-t="bride.parents"></span></p><p><b><span data-t="groom.first"></span> <span data-t="groom.last"></span></b>son of <span data-t="groom.parents"></span></p></div>
+</div></section>
+
+<section id="date"><div class="wrap">
+  <h2 class="pop">December, one tile at a time</h2>
+  <div id="month"></div>
+  <button class="link" id="save">Add to calendar</button>
+</div></section>
+
+<section id="events"><h2 class="pop">Three days, four parties</h2><p>Tap a tile to turn it over.</p><div id="cards"></div></section>
+
+<section id="venue">
+  <svg id="church" viewBox="0 0 400 300" aria-hidden="true"><g fill="#fff" stroke="#1b3f9c" stroke-width="3" stroke-linejoin="round"><path pathLength="1" d="M40 280V120h70v160M290 280V120h70v160"/><path pathLength="1" d="M40 120l35-46 35 46M290 120l35-46 35 46"/><path pathLength="1" d="M110 280V110c30 0 34-22 50-34 10-30 26-36 40-50 14 14 30 20 40 50 16 12 20 34 50 34v170Z"/><path pathLength="1" d="M178 280v-62q22-26 44 0v62zM184 150h32v36h-32zM128 176h26v34h-26zM246 176h26v34h-26zM62 150h26v34H62zM312 150h26v34h-26z"/><path pathLength="1" d="M200 26V4M192 11h16M75 74V56M68 62h14M325 74V56M318 62h14" fill="none"/><path pathLength="1" d="M180 122V92q20-28 40 0v30z"/><path pathLength="1" d="M10 280h380M60 290h280" fill="none"/></g><g id="bell"><path d="M200 86c-9 0-10 11-12 22h24c-2-11-3-22-12-22ZM197 109a3 3 0 0 0 6 0Z" fill="#ffd23f" stroke="#1b3f9c" stroke-width="2"/></g></svg>
+  <div class="wrap"><h2 class="pop" data-t="venue.name"></h2><p data-t="venue.address"></p><p data-t="venue.note"></p><a class="link" id="map" target="_blank" rel="noopener">Get directions</a></div>
+</section>
+
+<section id="reply"><div class="wrap postcard"><div class="post-head"><div><h2>Write back</h2><p data-t="replyBy"></p></div><div class="stamp" aria-hidden="true"></div></div><form id="reply-form">
+        <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+        <fieldset><legend>Will you join us?</legend><label class="radio"><input type="radio" name="join" value="yes" checked> Yes, gladly</label><label class="radio"><input type="radio" name="join" value="no"> No, with love</label></fieldset>
+        <div class="row coming"><label for="guests">Number of guests</label><span class="stepper"><button type="button" data-step="-1" aria-label="Fewer guests"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><input id="guests" name="guests" value="1" readonly><button type="button" data-step="1" aria-label="More guests"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></span></div>
+        <fieldset class="coming"><legend>Which celebrations?</legend><div id="event-checks"></div></fieldset>
+        <label>A wish for us (optional)<textarea name="wish" rows="2" maxlength="400"></textarea></label>
+        <button class="send">Preview reply</button>
+      </form></div></section>
+<footer id="end"><h2>Até logo!</h2><button class="link" id="again">Turn the tiles again</button></footer>
+<button id="music" data-music><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 9 18ZM19 16a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 19 16ZM9 9l10-2"/></svg></button>
+<dialog id="reply-preview" aria-label="Your reply"><div id="reply-text"></div><p id="reply-note">Preview only. Your reply will not be sent.</p><a id="reply-send" class="send" target="_blank" rel="noopener">Send on WhatsApp</a><button class="link" id="reply-close">Close</button></dialog>
+<script src="config.js"></script><script src="core.js"></script><script src="script.js"></script>
+</body>
+</html>
